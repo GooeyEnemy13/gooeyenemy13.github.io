@@ -60,150 +60,77 @@
 
   <main class="main">
 
-    <!-- Skill Kanban Section wot is kanban btw? -->
-    <section id="kanban" class="section">
+      <section id="kanban" class="section">
 
-      <div class="container section-title">
-        <h2>Įgūdžių lenta</h2>
-        <p>Mano elektros inžinieriaus įgūdžiai, suskirstyti pagal tai, ar jie dar planuojami, mokomasi ar jau atlikta.</p>
-      </div>
+        <div class="container section-title">
+          <h2>Įgūdžių lenta</h2>
+          <p>Mano elektros inžinieriaus įgūdžiai, suskirstyti pagal tai, ar jie dar planuojami, mokomasi ar jau atlikta.</p>
+        </div>
 
-      <div class="container">
+        <div class="container">
 
-        <!-- 3. XP lygis ir rank -->
-        <div class="kb-panel">
-          <div class="kb-info-grid">
-            <div class="kb-info-box">
-              <span class="kb-label">Patirties taškai</span>
-              <span class="kb-value">230 XP</span>
+          <div class="kb-panel">
+            <div class="kb-info-grid">
+              <div class="kb-info-box">
+                <span class="kb-label">Patirties taškai</span>
+                <span class="kb-value" id="kb-xp">0 XP</span>
+              </div>
+              <div class="kb-info-box">
+                <span class="kb-label">Lygis</span>
+                <span class="kb-value" id="kb-level">1</span>
+              </div>
+              <div class="kb-info-box">
+                <span class="kb-label">Rangas</span>
+                <span class="kb-value" id="kb-rank">Pradedantysis</span>
+              </div>
             </div>
-            <div class="kb-info-box">
-              <span class="kb-label">Lygis</span>
-              <span class="kb-value">3</span>
-            </div>
-            <div class="kb-info-box">
-              <span class="kb-label">Rangas</span>
-              <span class="kb-value">Specialistas</span>
+
+            <div class="kb-progress">
+              <div class="kb-progress-text">
+                <span id="kb-progress-label"></span>
+                <span id="kb-progress-xp"></span>
+              </div>
+              <div class="kb-bar">
+                <div class="kb-bar-fill" id="kb-bar-fill" style="width: 0%;">0%</div>
+              </div>
             </div>
           </div>
 
-          <!-- 4. XP progreso juosta iki kito lygio -->
-          <div class="kb-progress">
-            <div class="kb-progress-text">
-              <span>Pažanga iki 4 lygio (Profesionalas)</span>
-              <span>230 / 300 XP</span>
+          <div class="kb-stats">
+            <div class="kb-stat">
+              <span class="kb-stat-number" id="kb-total">0</span>
+              <span class="kb-label">Bendras įgūdžių skaičius</span>
             </div>
-            <div class="kb-bar">
-              <div class="kb-bar-fill" style="width: 77%;">77%</div>
+            <div class="kb-stat">
+              <span class="kb-stat-number" id="kb-done-count">0</span>
+              <span class="kb-label">Atlikti įgūdžiai</span>
+            </div>
+              <div class="kb-stat">
+                <span class="kb-stat-number" id="kb-done-percent">0%</span>
+                <span class="kb-label">Atliktų įgūdžių procentas</span>
+              </div>
+            </div>
+
+          <div class="kb-board">
+            <div class="kb-column kb-planned">
+              <h3 class="kb-column-title">Planuojama <span class="kb-count" id="count-Planuojama">0</span></h3>
+              <div id="col-Planuojama"></div>
+            </div>
+            <div class="kb-column kb-learning">
+              <h3 class="kb-column-title">Mokomasi <span class="kb-count" id="count-Mokomasi">0</span></h3>
+              <div id="col-Mokomasi"></div>
+            </div>
+            <div class="kb-column kb-done">
+              <h3 class="kb-column-title">Atlikta <span class="kb-count" id="count-Atlikta">0</span></h3>
+              <div id="col-Atlikta"></div>
             </div>
           </div>
         </div>
-
-        <!-- 5. Statistika -->
-        <div class="kb-stats">
-          <div class="kb-stat">
-            <span class="kb-stat-number">8</span>
-            <span class="kb-label">Bendras įgūdžių skaičius</span>
-          </div>
-          <div class="kb-stat">
-            <span class="kb-stat-number">4</span>
-            <span class="kb-label">Atlikti įgūdžiai</span>
-          </div>
-          <div class="kb-stat">
-            <span class="kb-stat-number">50%</span>
-            <span class="kb-label">Atliktų įgūdžių procentas</span>
-          </div>
         </div>
 
-        <!-- 2. Kanban lenta -->
-        <div class="kb-board">
+      </section>
 
-          <!-- Planuojama -->
-          <div class="kb-column kb-planned">
-            <h3 class="kb-column-title">Planuojama <span class="kb-count">2</span></h3>
-
-            <article class="kb-card">
-              <h4>Energijos kaupimo sistemos (BESS)</h4>
-              <div class="kb-card-meta">
-                <span class="kb-status">Būsena: Planuojama</span>
-                <span class="kb-xp">60 XP</span>
-              </div>
-            </article>
-
-            <article class="kb-card">
-              <h4>Elektromobilių įkrovimo infrastruktūra</h4>
-              <div class="kb-card-meta">
-                <span class="kb-status">Būsena: Planuojama</span>
-                <span class="kb-xp">30 XP</span>
-              </div>
-            </article>
-          </div>
-
-          <!-- Mokomasi -->
-          <div class="kb-column kb-learning">
-            <h3 class="kb-column-title">Mokomasi <span class="kb-count">2</span></h3>
-
-            <article class="kb-card">
-              <h4>Python automatizavimui</h4>
-              <div class="kb-card-meta">
-                <span class="kb-status">Būsena: Mokomasi</span>
-                <span class="kb-xp">40 XP</span>
-              </div>
-            </article>
-
-            <article class="kb-card">
-              <h4>ETAP tinklų modeliavimas</h4>
-              <div class="kb-card-meta">
-                <span class="kb-status">Būsena: Mokomasi</span>
-                <span class="kb-xp">50 XP</span>
-              </div>
-            </article>
-          </div>
-
-          <!-- Atlikta -->
-          <div class="kb-column kb-done">
-            <h3 class="kb-column-title">Atlikta <span class="kb-count">4</span></h3>
-
-            <article class="kb-card">
-              <h4>Elektros schemų projektavimas (AutoCAD Electrical)</h4>
-              <div class="kb-card-meta">
-                <span class="kb-status">Būsena: Atlikta</span>
-                <span class="kb-xp">80 XP</span>
-              </div>
-            </article>
-
-            <article class="kb-card">
-              <h4>PLC programavimas (Siemens)</h4>
-              <div class="kb-card-meta">
-                <span class="kb-status">Būsena: Atlikta</span>
-                <span class="kb-xp">70 XP</span>
-              </div>
-            </article>
-
-            <article class="kb-card">
-              <h4>Žemosios įtampos tinklų projektavimas</h4>
-              <div class="kb-card-meta">
-                <span class="kb-status">Būsena: Atlikta</span>
-                <span class="kb-xp">60 XP</span>
-              </div>
-            </article>
-
-            <article class="kb-card">
-              <h4>Techninės dokumentacijos rengimas</h4>
-              <div class="kb-card-meta">
-                <span class="kb-status">Būsena: Atlikta</span>
-                <span class="kb-xp">20 XP</span>
-              </div>
-            </article>
-          </div>
-
-        </div><!-- End kb-board -->
-
-      </div>
-
-    </section><!-- /Skill Kanban Section -->
-
-  </main>
+    </main>
 
   <footer id="footer" class="footer">
 
@@ -245,6 +172,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

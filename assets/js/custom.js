@@ -12,6 +12,119 @@ document.querySelectorAll('.star-rating').forEach(function (box) {
 
 
 
+const statuses = ["Planuojama", "Mokomasi", "Atlikta"];
+
+const skills = [
+  { name: "Energijos kaupimo sistemos (BESS)", status: "Planuojama", xp: 60 },
+  { name: "Elektromobilių įkrovimo infrastruktūra", status: "Planuojama", xp: 30 },
+  { name: "Python automatizavimui", status: "Mokomasi", xp: 40 },
+  { name: "ETAP tinklų modeliavimas", status: "Mokomasi", xp: 50 },
+  { name: "Elektros schemų projektavimas (AutoCAD Electrical)", status: "Atlikta", xp: 80 },
+  { name: "PLC programavimas (Siemens)", status: "Atlikta", xp: 70 },
+  { name: "Žemosios įtampos tinklų projektavimas", status: "Atlikta", xp: 60 },
+  { name: "Techninės dokumentacijos rengimas", status: "Atlikta", xp: 20 }
+];
+
+const STORAGE_KEY = "skillStatuses";
+
+function loadStatuses() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!saved) return;
+    skills.forEach(s => {
+      if (statuses.includes(saved[s.name])) s.status = saved[s.name];
+    });
+  } catch (e) {}
+}
+
+function saveStatuses() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(Object.fromEntries(skills.map(s => [s.name, s.status])))
+  );
+}
+
+loadStatuses();
+
+const levels = [
+  { level: 1, min: 0,   rank: "Pradedantysis" },
+  { level: 2, min: 50,  rank: "Praktikantas" },
+  { level: 3, min: 150, rank: "Specialistas" },
+  { level: 4, min: 300, rank: "Profesionalas" }
+];
+
+function renderCards() {
+  statuses.forEach(s => {
+    document.getElementById("col-" + s).innerHTML = "";
+    document.getElementById("count-" + s).textContent =
+      skills.filter(k => k.status === s).length;
+  });
+
+  skills.forEach((skill, i) => {
+    const card = document.createElement("article");
+    card.className = "kb-card";
+    card.innerHTML = `
+      <h4>${skill.name}</h4>
+      <div class="kb-card-meta">
+        <select data-index="${i}">
+          ${statuses.map(s => `<option value="${s}" ${s === skill.status ? "selected" : ""}>${s}</option>`).join("")}
+        </select>
+        <span class="kb-xp">${skill.xp} XP</span>
+      </div>`;
+    card.querySelector("select").addEventListener("change", e => {
+      skills[i].status = e.target.value;
+      updateAll();
+    });
+    document.getElementById("col-" + skill.status).appendChild(card);
+  });
+}
+
+function updateProgress() {
+  const xp = skills.filter(s => s.status === "Atlikta").reduce((sum, s) => sum + s.xp, 0);
+  let idx = 0;
+  levels.forEach((l, i) => { if (xp >= l.min) idx = i; });
+  const cur = levels[idx];
+  const next = levels[idx + 1];
+
+  document.getElementById("kb-xp").textContent = xp + " XP";
+  document.getElementById("kb-level").textContent = cur.level;
+  document.getElementById("kb-rank").textContent = cur.rank;
+
+  let percent = 100;
+  if (next) {
+    percent = Math.round((xp - cur.min) / (next.min - cur.min) * 100);
+    document.getElementById("kb-progress-label").textContent =
+      `Pažanga iki ${next.level} lygio (${next.rank})`;
+    document.getElementById("kb-progress-xp").textContent = `${xp} / ${next.min} XP`;
+  } else {
+    document.getElementById("kb-progress-label").textContent = "Pasiektas aukščiausias lygis";
+    document.getElementById("kb-progress-xp").textContent = `${xp} XP`;
+  }
+  const fill = document.getElementById("kb-bar-fill");
+  fill.style.width = percent + "%";
+  fill.textContent = percent + "%";
+}
+
+function updateStats() {
+  const total = skills.length;
+  const done = skills.filter(s => s.status === "Atlikta").length;
+  document.getElementById("kb-total").textContent = total;
+  document.getElementById("kb-done-count").textContent = done;
+  document.getElementById("kb-done-percent").textContent =
+    Math.round(done / total * 100) + "%";
+}
+
+function updateAll() {
+  renderCards();
+  updateProgress();
+  updateStats();
+  saveStatuses();
+}
+
+
+if (document.getElementById('kanban')) updateAll();
+
+
 const form = document.getElementById('contactForm');
 const result = document.getElementById('result');
 const submitBtn = form.querySelector('button[type="submit"]');
@@ -119,3 +232,4 @@ clearBtn.addEventListener('click', function () {
 });
 
 update();
+
